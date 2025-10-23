@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - NearbyNomad{% endblock %}
+
+{% block content %}
+<div class="recommendations-container">
+    <div class="recommendations-header">
+        <h1>Places for You</h1>
+        <p class="subtitle">Based on your preferences, we found {{ places|length }} amazing places</p>
+        <a href="{{ url_for('preferences') }}" class="btn btn-secondary">New Search</a>
+    </div>
+
+    {% if places %}
+    <div class="places-grid">
+        {% for place in places %}
+        <div class="place-card">
+            <div class="place-image" style="background-image: url('{{ place.image_url }}');">
+                <div class="place-rating">⭐ {{ place.rating }}</div>
+                <div class="place-status {{ place.status }}">{{ place.status|upper }}</div>
+            </div>
+            <div class="place-info">
+                <h3>{{ place.place_name }}</h3>
+                <div class="place-details">
+                    <div class="detail">
+                        <span class="icon">📍</span>
+                        <span>{{ place.calculated_distance }} km away</span>
+                    </div>
+                    <div class="detail">
+                        <span class="icon">⏱️</span>
+                        <span>{{ place.time }}</span>
+                    </div>
+                    <div class="detail">
+                        <span class="icon">💰</span>
+                        <span>₹{{ place.budget_min }} - ₹{{ place.budget_max }}</span>
+                    </div>
+                </div>
+                <div class="place-tags">
+                    {% for type in place.type[:3] %}
+                    <span class="tag">{{ type }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{{ place.gmap_link }}" target="_blank" class="btn btn-primary">View on Map</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-results">
+        <h2>No places found</h2>
+        <p>Try adjusting your preferences or increasing your energy level for more distant places.</p>
+        <a href="{{ url_for('preferences') }}" class="btn btn-primary">Adjust Preferences</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

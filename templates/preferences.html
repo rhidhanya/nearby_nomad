@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Your Preferences - NearbyNomad{% endblock %}
+
+{% block content %}
+<div class="preferences-container">
+    <div class="preferences-card">
+        <h1>Hi, {{ user.name }}!</h1>
+        <p class="subtitle">Tell us what you're looking for today</p>
+
+        <form method="POST" action="{{ url_for('preferences') }}">
+            <div class="form-section">
+                <h3>How are you feeling?</h3>
+                <div class="mood-grid">
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Happy" required>
+                        <span>😊 Happy</span>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Tired">
+                        <span>😴 Tired</span>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Calm">
+                        <span>😌 Calm</span>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Romantic">
+                        <span>😍 Romantic</span>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Sad">
+                        <span>😢 Sad</span>
+                    </label>
+                    <label class="mood-option">
+                        <input type="radio" name="mood" value="Excited">
+                        <span>🤩 Excited</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>What's your budget?</h3>
+                <div class="form-group">
+                    <input type="range" id="budget" name="budget" min="0" max="20000" value="2000" step="100">
+                    <div class="range-value">₹<span id="budgetValue">2000</span></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Energy Level</h3>
+                <div class="energy-grid">
+                    <label class="energy-option">
+                        <input type="radio" name="energy" value="10" required>
+                        <span>Low<br><small>~10km</small></span>
+                    </label>
+                    <label class="energy-option">
+                        <input type="radio" name="energy" value="50">
+                        <span>Medium<br><small>~50km</small></span>
+                    </label>
+                    <label class="energy-option">
+                        <input type="radio" name="energy" value="150">
+                        <span>High<br><small>~150km</small></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>What do you want to do?</h3>
+                <div class="type-grid">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Relax">
+                        <span>Relax</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Play">
+                        <span>Play</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Eat">
+                        <span>Eat</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Sightseeing">
+                        <span>Sightseeing</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Nature">
+                        <span>Nature</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Sports">
+                        <span>Sports</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="type" value="Events">
+                        <span>Events</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Food Preferences (Optional)</h3>
+                <div class="type-grid">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subtype" value="Junk Food">
+                        <span>Junk Food</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subtype" value="Home Food">
+                        <span>Home Food</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="subtype" value="Desserts">
+                        <span>Desserts</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Find Places</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const budgetSlider = document.getElementById('budget');
+    const budgetValue = document.getElementById('budgetValue');
+
+    budgetSlider.addEventListener('input', function() {
+        budgetValue.textContent = this.value;
+    });
+</script>
+{% endblock %}

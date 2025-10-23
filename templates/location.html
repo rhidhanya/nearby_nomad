@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Location - NearbyNomad{% endblock %}
+
+{% block content %}
+<div class="location-container">
+    <div class="location-card">
+        <h1>Share Your Location</h1>
+        <p class="subtitle">We need your location to find nearby places</p>
+
+        <div id="locationStatus" class="info-message">
+            Click the button below to allow location access
+        </div>
+
+        <button id="getLocationBtn" class="btn btn-primary">Get My Location</button>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Getting your location...</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const getLocationBtn = document.getElementById('getLocationBtn');
+    const locationStatus = document.getElementById('locationStatus');
+    const loading = document.getElementById('loading');
+
+    getLocationBtn.addEventListener('click', function() {
+        if (!navigator.geolocation) {
+            locationStatus.className = 'error-message';
+            locationStatus.textContent = 'Geolocation is not supported by your browser';
+            return;
+        }
+
+        loading.style.display = 'block';
+        getLocationBtn.style.display = 'none';
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                fetch('{{ url_for("location") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        lat: position.coords.latitude,
+                        lon: position.coords.longitude
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '{{ url_for("recommendations") }}';
+                    }
+                })
+                .catch(error => {
+                    locationStatus.className = 'error-message';
+                    locationStatus.textContent = 'Error saving location. Please try again.';
+                    loading.style.display = 'none';
+                    getLocationBtn.style.display = 'block';
+                });
+            },
+            function(error) {
+                let errorMsg = 'Unable to retrieve your location. ';
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        errorMsg += 'Please allow location access.';
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        errorMsg += 'Location information unavailable.';
+                        break;
+                    case error.TIMEOUT:
+                        errorMsg += 'Location request timed out.';
+                        break;
+                    default:
+                        errorMsg += 'An unknown error occurred.';
+                }
+                locationStatus.className = 'error-message';
+                locationStatus.textContent = errorMsg;
+                loading.style.display = 'none';
+                getLocationBtn.style.display = 'block';
+            }
+        );
+    });
+</script>
+{% endblock %}

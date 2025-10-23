@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - NearbyNomad{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ user.name[0]|upper }}
+            </div>
+            <h1>{{ user.name }}</h1>
+            <p class="subtitle">{{ email }}</p>
+        </div>
+
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-value">{{ user.level }}</div>
+                <div class="stat-label">Level</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">{{ user.xp }}</div>
+                <div class="stat-label">XP Points</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🗺️</div>
+                <div class="stat-value">{{ user.trips }}</div>
+                <div class="stat-label">Trips</div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h3>Progress to Level {{ user.level + 1 }}</h3>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ (user.xp % 100) }}%"></div>
+            </div>
+            <p class="progress-text">{{ user.xp % 100 }}/100 XP</p>
+        </div>
+
+        <div class="achievements-section">
+            <h3>Achievements</h3>
+            <div class="achievements-grid">
+                {% if user.trips >= 1 %}
+                <div class="achievement active">
+                    <span class="achievement-icon">🎉</span>
+                    <span class="achievement-name">First Trip</span>
+                </div>
+                {% else %}
+                <div class="achievement">
+                    <span class="achievement-icon">🔒</span>
+                    <span class="achievement-name">First Trip</span>
+                </div>
+                {% endif %}
+
+                {% if user.trips >= 5 %}
+                <div class="achievement active">
+                    <span class="achievement-icon">🌟</span>
+                    <span class="achievement-name">Explorer</span>
+                </div>
+                {% else %}
+                <div class="achievement">
+                    <span class="achievement-icon">🔒</span>
+                    <span class="achievement-name">Explorer</span>
+                </div>
+                {% endif %}
+
+                {% if user.trips >= 10 %}
+                <div class="achievement active">
+                    <span class="achievement-icon">🏅</span>
+                    <span class="achievement-name">Adventurer</span>
+                </div>
+                {% else %}
+                <div class="achievement">
+                    <span class="achievement-icon">🔒</span>
+                    <span class="achievement-name">Adventurer</span>
+                </div>
+                {% endif %}
+
+                {% if user.level >= 5 %}
+                <div class="achievement active">
+                    <span class="achievement-icon">👑</span>
+                    <span class="achievement-name">Nomad King</span>
+                </div>
+                {% else %}
+                <div class="achievement">
+                    <span class="achievement-icon">🔒</span>
+                    <span class="achievement-name">Nomad King</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <a href="{{ url_for('preferences') }}" class="btn btn-primary">Plan New Trip</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
